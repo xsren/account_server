@@ -1,3 +1,4 @@
 pymongo
 flask
 hashlib
+yt-dlp
