@@ -1,3 +1,5 @@
 pymongo
 flask
 hashlib
+requests
+youtube-transcript-api
