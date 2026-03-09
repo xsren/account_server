@@ -3,6 +3,7 @@ from flask import Flask, request, jsonify, Response
 from functools import wraps
 
 from config import DB_CONFIG
+from youtube_transcript import get_youtube_transcript
 
 app = Flask(__name__)
 
@@ -78,6 +79,23 @@ def select():
         return jsonify({'status': 0, 'info': 'ok', 'data': data})
     else:
         return jsonify({'status': 1, 'info': 'param not enough'})
+
+
+@app.route('/youtube_transcript')
+@auth
+def youtube_transcript():
+    video = request.args.get('video', None)
+    languages = request.args.get('languages', 'zh-Hans,zh,en')
+    if not video:
+        return jsonify({'status': 1, 'info': 'param not enough: video'})
+
+    language_list = [x.strip() for x in languages.split(',') if x.strip()]
+
+    try:
+        data = get_youtube_transcript(video, language_list)
+        return jsonify({'status': 0, 'info': 'ok', 'data': data})
+    except Exception as e:
+        return jsonify({'status': 1, 'info': str(e)})
 
 
 if __name__ == "__main__":
